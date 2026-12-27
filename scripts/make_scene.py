@@ -21,7 +21,7 @@ FONTS = ROOT / "scripts/fonts"
 RAMP = " .'`,:;~-=+*coxXO0#%&@"
 INK = ["#1d1436", "#3a2878", "#6243d2", "#9676f5", "#cdbcff", "#ffffff"]
 NAME = ("Bryan", "Nicodème")
-LINES = (("Founder of amontOS. Product engineer.", "#d8cffa"), ("Brussels / Cebu City", "#9489bd"))
+LINES = (("Founder of amontOS.", "#d8cffa"), ("Freelance product engineer.", "#d8cffa"), ("Brussels / Cebu City", "#9489bd"))
 S = 3  # samples per character, in each direction
 
 
@@ -183,9 +183,8 @@ def wide():
 
 def narrow():
     quiet = lambda x, y: 1 - .95 * np.exp(-(np.clip(y - .22, 0, None) / .07) ** 2)
-    lines = (("Founder of amontOS.", LINES[0][1]), ("Product engineer.", LINES[0][1]), LINES[1])
     body = scene(600, 780, 4, 6.4, .80, (.745, .535, .115), .92, 1.62, 1.0, PEAKS, quiet)
-    (ROOT / "assets/scene-narrow.svg").write_text(svg(600, 780, body, words(32, 100, 86, 25, lines)), encoding="utf-8")
+    (ROOT / "assets/scene-narrow.svg").write_text(svg(600, 780, body, words(32, 100, 86, 25, LINES)), encoding="utf-8")
 
 
 if __name__ == "__main__":

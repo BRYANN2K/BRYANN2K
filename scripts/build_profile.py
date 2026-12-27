@@ -37,10 +37,11 @@ LEAD = 1.3  # rows between two lines of a list
 PROJECTS = [  # name, wide text, narrow text, role, colour
     ("amontOS", "Business software built around your trade. Opening soon.", "Software built around your trade", "company", "#f6f2ff"),
     ("Stip", "Spec-driven framework for coding agents, proof before merge", "Spec-driven agent framework", "main", "#a98bf8"),
-    ("Cartouche", "Free game launcher for Apple silicon Macs", "Game launcher for Mac", "main", "#ff6b78"),
+    ("Diazo", "Design canvas for humans and AI agents, together and live", "Canvas for humans and agents", "main", "#5c8aff"),
+    ("Cartouche", "Free game launcher for Apple silicon Macs", "Game launcher for Mac", "side", "#ff6b78"),
     ("sbx-burner", "Coding agents in disposable sandboxes", "Agents in throwaway VMs", "side", "#e8b44a"),
-    ("Diazo", "Design canvas for humans and AI agents, together and live", "Canvas for humans and agents", "side", "#5c8aff"),
 ]
+OFFER = "-20% with code bryann2k"  # Promethee affiliate code, linked in the README
 STACK = [
     ("Languages", ["TypeScript, Go, Python, Bash"]),
     ("Product", ["React, Astro, PostgreSQL, Redis"]),
@@ -134,6 +135,18 @@ def face(family, name, weight=400):
     return f"@font-face{{font-family:{family};font-weight:{weight};src:url(data:font/woff2;base64,{data}) format('woff2')}}"
 
 
+def logo(name, x, y, size):
+    """An official logo from scripts/logos, drawn in its own colours or in white."""
+    file = next((ROOT / "scripts/logos").glob(f"{name}.[ps][nv]g"))
+    if file.suffix == ".svg":
+        path = re.search(r'<path d="([^"]+)"', file.read_text()).group(1)
+        return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 24:.4f})" fill="{FG}" d="{path}"/>'
+    data = base64.b64encode(file.read_bytes()).decode()
+    # Cropped to the white symbol: "screen" lets its black disc melt into the panel.
+    return (f'<svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" viewBox="26 28 80 80" style="mix-blend-mode:screen">'
+            f'<image width="132" height="132" href="data:image/png;base64,{data}"/></svg>')
+
+
 class Terminal:
     """A grid of character cells, with boxes drawn in line characters."""
 
@@ -153,13 +166,17 @@ class Terminal:
         x, y = self.at(col, row)
         self.out.append(f'<text class="d" x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{ink}">{escape(s)}</text>')
 
-    def box(self, col, row, cols, rows, title, right=""):
-        fill = cols - 5 - len(title) - (len(right) + 3 if right else 0)
+    def box(self, col, row, cols, rows, title, right="", mark="", ink=MUTED):
+        lead = 3 if mark else 0  # cells kept free for the logo
+        fill = cols - 5 - lead - len(title) - (len(right) + 3 if right else 0)
         self.text(col, row, "╭─", LINE)
-        self.text(col + 3, row, title, ACCENT, True)
-        self.text(col + 4 + len(title), row, "─" * fill, LINE)
+        if mark:
+            x, y = self.at(col + 2.7, row)
+            self.out.append(logo(mark, x, y - SIZE * .36 - 13, 26))
+        self.text(col + 3 + lead, row, title, ACCENT, True)
+        self.text(col + 4 + lead + len(title), row, "─" * fill, LINE)
         if right:
-            self.text(col + 5 + len(title) + fill, row, right, MUTED)
+            self.text(col + 5 + lead + len(title) + fill, row, right, ink)
         self.text(col + cols - (2 if right else 1), row, "─╮" if right else "╮", LINE)
         # One stroke for each side: stacked characters would leave gaps.
         x, top = self.pad + (col + .5) * ADV, self.pad + (row + .86) * ROW
@@ -196,9 +213,9 @@ def projects(t, row, cols, wide):
     return row + 5 * LEAD + 2
 
 
-def pair(t, col, row, cols, title, right, left, other, note):
+def pair(t, col, row, cols, title, right, ink, left, other, note):
     """Two large numbers side by side in one box."""
-    t.box(col, row, cols, 7.2, title, right)
+    t.box(col, row, cols, 7.2, title, right, title, ink)
     for (value, label), x in ((left, col + 2), (other, col + cols // 2 + 2)):
         t.big(x, row + 2.75, value, 46)
         t.text(x, row + 4, label, TEXT)
@@ -239,9 +256,9 @@ def terminal(s, wide):
     t.text(0, 0, prompt, MUTED)
     t.text(len(prompt), 0, "whoami --all" if wide else "whoami", FG)
     row = projects(t, 1.6, cols, wide) + .3
-    github = ("github", "", (f'{g["commits"]["all"]:,}', "commits"), (f'{g["prs"]["all"]:,}', "pull requests"),
+    github = ("github", f"@{USER}", MUTED, (f'{g["commits"]["all"]:,}', "commits"), (f'{g["prs"]["all"]:,}', "pull requests"),
               f'{g["merged"]["all"]:,} merged, public and private')
-    focus = ("promethee", "", (f'{f["hours"]:,}h', "deep focus"), (f'{f["streak"]}d', "streak"),
+    focus = ("promethee", OFFER, FG, (f'{f["hours"]:,}h', "deep focus"), (f'{f["streak"]}d', "streak"),
              f'{f["sessions"]:,} sessions, level {f["level"]}, {f["league"]} league')
     if wide:
         pair(t, 0, row, 48, *github)
@@ -261,7 +278,7 @@ def alt(s):
     g, f = s["github"], s["promethee"]
     return ("Projects: " + "; ".join(f"{name} ({role}): {text}" for name, text, _, role, _ in PROJECTS)
             + f'. GitHub: {g["commits"]["all"]:,} commits, {g["prs"]["all"]:,} pull requests, {g["merged"]["all"]:,} merged. '
-              f'Promethee: {f["hours"]:,} hours of deep focus, {f["streak"]}-day streak, {f["sessions"]:,} sessions, level {f["level"]}, {f["league"]} league. '
+              f'Promethee: {f["hours"]:,} hours of deep focus, {f["streak"]}-day streak, {f["sessions"]:,} sessions, level {f["level"]}, {f["league"]} league, {OFFER}. '
             + "Stack: " + "; ".join(f"{k}: {v}" for k, (v,) in STACK) + ".")
 
 
