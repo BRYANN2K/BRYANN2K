@@ -1,21 +1,17 @@
 <div align="center">
 
-<a href="https://bryann2k.dev">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/scene-narrow.svg">
-  <img src="assets/scene.svg" width="100%" alt="Bryan Nicodème, founder of amontOS and freelance product engineer. Brussels and Cebu City. Behind the name, a mountain drawn in ASCII, with the moon and its reflection on the water.">
-</picture>
-</a>
+<a href="https://bryann2k.dev"><picture><source media="(max-width: 600px)" srcset="assets/hero-n.svg"><img src="assets/hero.svg" width="824" alt="Bryan Nicodème, founder of amontOS and freelance product engineer, Brussels and Cebu City. Behind, a year of contributions drawn as a mountain, 1,743 in its best week."></picture></a>
 
-[Website](https://bryann2k.dev) &nbsp;·&nbsp; [Build log](https://bryann2k.dev/log) &nbsp;·&nbsp; [X](https://x.com/bryann2k_dev) &nbsp;·&nbsp; Freelance work: [hello@bryann2k.dev](mailto:hello@bryann2k.dev)
+<a href="https://bryann2k.dev"><picture><source media="(max-width: 600px)" srcset="assets/m-web-n.svg"><img src="assets/m-web.svg" alt="Website"></picture></a><a href="https://bryann2k.dev/log"><picture><source media="(max-width: 600px)" srcset="assets/m-log-n.svg"><img src="assets/m-log.svg" alt="Build log"></picture></a><a href="https://x.com/bryann2k"><picture><source media="(max-width: 600px)" srcset="assets/m-x-n.svg"><img src="assets/m-x.svg" alt="842 followers on X"></picture></a><a href="mailto:hello@bryann2k.dev"><picture><source media="(max-width: 600px)" srcset="assets/m-mail-n.svg"><img src="assets/m-mail.svg" alt="Freelance work: hello@bryann2k.dev"></picture></a>
 
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/terminal-narrow.svg">
-  <img src="assets/terminal.svg" width="100%" alt="Projects: amontOS (company): Business software built around your trade. Opening soon.; Stip (main): Spec-driven framework for coding agents, proof before merge; Diazo (main): Design canvas for humans and AI agents, together and live; Cartouche (side): Free game launcher for Apple silicon Macs; sbx-burner (side): Coding agents in disposable sandboxes. GitHub: 5,996 commits, 645 pull requests, 568 merged. Promethee: 1,277 hours of deep focus, 167-day streak, 355 sessions, level 173, Gold league, -20% with code bryann2k. Stack: Languages: TypeScript, Go, Python, Bash; Product: React, Astro, PostgreSQL, Redis; Infra: Kubernetes, Terraform, Docker, AWS; Certified: CKA, LFCS, Terraform Associate.">
-</picture>
+<a href="https://amontos.be"><picture><source media="(max-width: 600px)" srcset="assets/amont-n.svg"><img src="assets/amont.svg" width="824" alt="amontOS: business software built around your trade"></picture></a><br><a href="https://github.com/BRYANN2K/stip"><img src="assets/stip.svg" width="412" alt="Stip: spec-driven agent framework"></a><a href="https://github.com/BRYANN2K/diazo"><img src="assets/diazo.svg" width="412" alt="Diazo: design canvas for humans and agents"></a><br><a href="https://cartouche.bryann2k.dev"><img src="assets/cart.svg" width="412" alt="Cartouche: free game launcher for Mac"></a><a href="https://github.com/BRYANN2K/sbx-burner"><img src="assets/sbx.svg" width="412" alt="sbx-burner: disposable agent sandboxes"></a>
 
-[amontOS](https://amontos.be) &nbsp;·&nbsp; [Stip](https://github.com/BRYANN2K/stip) &nbsp;·&nbsp; [Diazo](https://github.com/BRYANN2K/diazo) &nbsp;·&nbsp; [Cartouche](https://cartouche.bryann2k.dev) &nbsp;·&nbsp; [sbx-burner](https://github.com/BRYANN2K/sbx-burner) &nbsp;·&nbsp; [My Promethee](https://www.promethee.io/bryann2k)
+<a href="https://github.com/leoAnimesh/OpenClean/pulls?q=is%3Apr+author%3ABRYANN2K"><picture><source media="(max-width: 600px)" srcset="assets/m-oc-n.svg"><img src="assets/m-oc.svg" alt="OpenClean: 2 pull requests merged"></picture></a><a href="https://github.com/creatorsarea/promethee-companion/pull/12"><picture><source media="(max-width: 600px)" srcset="assets/m-pc-n.svg"><img src="assets/m-pc.svg" alt="Promethee Companion: 1 pull request merged"></picture></a><a href="https://github.com/docker/sbx-releases/issues/906"><picture><source media="(max-width: 600px)" srcset="assets/m-dk-n.svg"><img src="assets/m-dk.svg" alt="Docker Sandboxes: 1 bug found"></picture></a>
 
-**[Try Promethee, 20% off your first month or year](https://promethee.io?via=bryann2k)** with code `bryann2k` (affiliate link)
+<a href="https://github.com/BRYANN2K"><picture><source media="(max-width: 600px)" srcset="assets/gh-n.svg"><img src="assets/gh.svg" width="824" alt="GitHub: 6,008 commits, 654 pull requests, 575 merged, 59 stars"></picture></a><br><a href="https://promethee.io?via=bryann2k"><picture><source media="(max-width: 600px)" srcset="assets/prom-n.svg"><img src="assets/prom.svg" width="824" alt="Promethee: 1,283 hours of deep focus, 167 day streak, 357 sessions, 3,436 congrats, Gold league #4 of 82, 176 followers. 20% off with code bryann2k"></picture></a>
+
+<a href="https://bryann2k.dev"><picture><source media="(max-width: 600px)" srcset="assets/m-stack-n.svg"><img src="assets/m-stack.svg" alt="TypeScript, Go, Python, React, Astro, PostgreSQL, Kubernetes, Terraform, AWS. Certified CKA, LFCS and Terraform Associate"></picture></a>
+
+<sub>The Promethee link is an affiliate link: 20% off your first month or year.</sub>
 
 </div>

@@ -24,14 +24,20 @@ jobs:
       - name: Check out profile
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Build terminal panel
+      - name: Install drawing tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --only-binary :all: -r scripts/requirements.txt
+
+      - name: Refresh the cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional: read access to private repositories, to recount all commits and PRs.
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           PROMETHEE_USER: bryann2k
+          X_USER: bryann2k
           GITHUB_USER: ${{ github.repository_owner }}
-        run: python3 scripts/build_profile.py
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/update.py'
 
       - name: Commit if changed
         run: |
