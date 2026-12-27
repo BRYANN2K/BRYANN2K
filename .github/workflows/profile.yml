@@ -1,4 +1,4 @@
-name: Build ASCII profile
+name: Refresh profile numbers
 
 on:
   schedule:
@@ -24,7 +24,7 @@ jobs:
       - name: Check out profile
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Build panels
+      - name: Build terminal panel
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional: read access to private repositories, to recount all commits and PRs.
@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add README.md assets/ascii data
+          git add README.md assets data
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
